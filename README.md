@@ -21,8 +21,7 @@ blink-extension/
 ├── src/
 │   ├── config.js         # Shared constants (API base, max secret size, default expiry) and the
 │   │                      # chrome.storage.sync settings reader. Loaded first everywhere.
-│   ├── crypto.js         # AES-256-GCM encryption + the K1/K2 key split - same model as the
-│   │                      # website, see onlyonce's GLOSSARY.md
+│   ├── crypto.js         # AES-256-GCM encryption + the K1/K2 key split - same model as the website
 │   ├── background.js    # Service worker: context menu entry, link creation, clipboard
 │   ├── content.js       # Injects the floating button on text selection
 │   ├── theme-init.js    # Applies the saved theme before first paint
@@ -38,10 +37,6 @@ blink-extension/
 1. `chrome://extensions` -> enable **Developer mode** -> **Load unpacked** -> select this directory (not `src/` - `manifest.json` has to be the folder root).
 2. Edit, then hit the reload icon on the extension's card to pick up changes (content scripts need the target tab refreshed too).
 3. The extension points at the production API (`https://blink.malto.icu`) by default. To test against a local Blink server, change `BLINK_API_BASE` in `src/config.js` and add your dev origin to `host_permissions` in `manifest.json`.
-
-## Relationship to the main repo
-
-This extension used to live under `extension/` in the [`onlyonce`](https://github.com/MALTOisHERE/onlyonce) monorepo (full history preserved here via a subtree split) and is now versioned and released independently, since it ships on its own cadence through the Chrome Web Store rather than alongside the web app.
 
 ## License
 
