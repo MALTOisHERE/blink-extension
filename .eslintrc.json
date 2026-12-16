@@ -17,23 +17,23 @@
   "ignorePatterns": ["node_modules/"],
   "overrides": [
     {
-      "files": ["background.js"],
+      "files": ["src/background.js"],
       "globals": { "importScripts": "readonly", "blinkGetSettings": "readonly", "blinkCreateLink": "readonly" }
     },
     {
-      "files": ["content.js"],
+      "files": ["src/content.js"],
       "globals": { "blinkGetSettings": "readonly" }
     },
     {
-      "files": ["options.js"],
+      "files": ["src/options.js"],
       "globals": { "blinkGetSettings": "readonly" }
     },
     {
-      "files": ["popup.js"],
+      "files": ["src/popup.js"],
       "globals": { "blinkEncryptSecret": "readonly", "blinkGeneratePassword": "readonly", "BLINK_API_BASE": "readonly" }
     },
     {
-      "files": ["crypto.js"],
+      "files": ["src/crypto.js"],
       "globals": { "BLINK_API_BASE": "readonly", "BLINK_MAX_SECRET_BYTES": "readonly", "BLINK_DEFAULT_TTL_HOURS": "readonly" }
     }
   ]

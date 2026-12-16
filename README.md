@@ -13,24 +13,31 @@ Same encryption model as the website: the secret is encrypted locally, in the ex
 - **Floating selection button** - a small button appears next to any text you select on a page; click it for the same one-click link
 - **Options page** - toggle the right-click menu and the floating button independently, pick a default link expiry
 
-## Files
+## Project structure
 
-| File | Role |
-|------|------|
-| `manifest.json` | Permissions, content script, options page (Manifest V3) |
-| `config.js` | Shared constants (API base, max secret size, default expiry) and the `chrome.storage.sync` settings reader. Loaded first everywhere. |
-| `crypto.js` | AES-256-GCM encryption + the K1/K2 key split - same model as the website, see `onlyonce`'s `GLOSSARY.md` |
-| `background.js` | Service worker: context menu entry, link creation, clipboard |
-| `content.js` | Injects the floating button on text selection |
-| `popup.html` / `popup.js` / `popup.css` | Toolbar popup (create + password-generator tabs) |
-| `options.html` / `options.js` / `options.css` | Settings page (bubble/context-menu toggles, default expiry, theme) |
-| `theme-init.js` | Applies the saved theme before first paint |
+```
+blink-extension/
+├── manifest.json        # Must stay at the repo root - Chrome requires it there for "Load unpacked"
+├── src/
+│   ├── config.js         # Shared constants (API base, max secret size, default expiry) and the
+│   │                      # chrome.storage.sync settings reader. Loaded first everywhere.
+│   ├── crypto.js         # AES-256-GCM encryption + the K1/K2 key split - same model as the
+│   │                      # website, see onlyonce's GLOSSARY.md
+│   ├── background.js    # Service worker: context menu entry, link creation, clipboard
+│   ├── content.js       # Injects the floating button on text selection
+│   ├── theme-init.js    # Applies the saved theme before first paint
+│   ├── popup.html / popup.js / popup.css       # Toolbar popup (create + password-generator tabs)
+│   └── options.html / options.js / options.css # Settings page (bubble/context-menu toggles, theme)
+├── icons/
+├── fonts/
+└── package.json / .eslintrc.json / biome.json
+```
 
 ## Developing locally
 
-1. `chrome://extensions` -> enable **Developer mode** -> **Load unpacked** -> select this directory.
+1. `chrome://extensions` -> enable **Developer mode** -> **Load unpacked** -> select this directory (not `src/` - `manifest.json` has to be the folder root).
 2. Edit, then hit the reload icon on the extension's card to pick up changes (content scripts need the target tab refreshed too).
-3. The extension points at the production API (`https://blink.malto.icu`) by default. To test against a local Blink server, change `BLINK_API_BASE` in `config.js` and add your dev origin to `host_permissions` in `manifest.json`.
+3. The extension points at the production API (`https://blink.malto.icu`) by default. To test against a local Blink server, change `BLINK_API_BASE` in `src/config.js` and add your dev origin to `host_permissions` in `manifest.json`.
 
 ## Relationship to the main repo
 

@@ -11,7 +11,7 @@
     "128": "icons/icon-512.png"
   },
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "src/popup.html",
     "default_icon": {
       "16": "icons/icon-192.png",
       "32": "icons/icon-192.png",
@@ -19,18 +19,18 @@
     }
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/background.js"
   },
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["config.js", "content.js"],
+      "js": ["src/config.js", "src/content.js"],
       "run_at": "document_idle"
     }
   ],
   "permissions": ["contextMenus", "scripting", "activeTab", "notifications", "storage"],
   "options_ui": {
-    "page": "options.html",
+    "page": "src/options.html",
     "open_in_tab": true
   },
   "host_permissions": ["https://blink.malto.icu/*"],

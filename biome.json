@@ -36,7 +36,7 @@
 	},
 	"overrides": [
 		{
-			"includes": ["config.js", "crypto.js"],
+			"includes": ["src/config.js", "src/crypto.js"],
 			"linter": {
 				"rules": {
 					"correctness": {
