@@ -29,7 +29,7 @@ blink-extension/
 │   └── options.html / options.js / options.css # Settings page (bubble/context-menu toggles, theme)
 ├── icons/
 ├── fonts/
-└── package.json / .eslintrc.json / biome.json
+└── package.json / eslint.config.js / biome.json
 ```
 
 ## Developing locally
