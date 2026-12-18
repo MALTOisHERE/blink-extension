@@ -68,8 +68,8 @@ async function copyToTab(tabId, text) {
 async function createLinkFromText(text) {
   const trimmed = (text || '').trim();
   if (!trimmed) throw new Error('No text selected.');
-  const { defaultExpiryHours } = await blinkGetSettings();
-  return blinkCreateLink(trimmed, defaultExpiryHours);
+  const { defaultExpiryHours, serverUrl } = await blinkGetSettings();
+  return blinkCreateLink(trimmed, defaultExpiryHours, serverUrl);
 }
 
 // Declared async so the listener itself returns the pending promise to the

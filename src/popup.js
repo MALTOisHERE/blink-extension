@@ -11,6 +11,12 @@
     chrome.runtime.openOptionsPage();
   });
 
+  // Points "Use the website" at whatever server is actually configured,
+  // not always blink.malto.icu (matters once options.js lets it be changed).
+  blinkGetSettings().then(({ serverUrl }) => {
+    document.getElementById('more-note-link').href = serverUrl;
+  });
+
   // ── Theme toggle ─────────────────────────────────────────────────────────
   document.getElementById('btn-theme-toggle').addEventListener('click', () => {
     const root = document.documentElement;
@@ -63,7 +69,8 @@
 
     try {
       const ttlHours = document.querySelector('input[name="expiry"]:checked').value;
-      const link = await blinkCreateLinkWithTtl(text, ttlHours);
+      const { serverUrl } = await blinkGetSettings();
+      const link = await blinkCreateLinkWithTtl(text, ttlHours, serverUrl);
       linkOutput.value = link;
       resultBox.classList.remove('hidden');
       secretInput.value = '';
@@ -78,9 +85,9 @@
 
   // blinkCreateLink() (crypto.js) hardcodes the site's 48h default; the
   // popup lets the user pick, so swap the body's expiresIn after encrypting.
-  async function blinkCreateLinkWithTtl(text, ttlHours) {
+  async function blinkCreateLinkWithTtl(text, ttlHours, serverUrl = BLINK_API_BASE) {
     const { ciphertext, iv, k1, k2, k1Hash } = await blinkEncryptSecret(text);
-    const resp = await fetch(`${BLINK_API_BASE}/api/secret`, {
+    const resp = await fetch(`${serverUrl}/api/secret`, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
       body:    JSON.stringify({ ciphertext, iv, k2, k1Hash, expiresIn: parseInt(ttlHours, 10) }),
@@ -91,7 +98,7 @@
       throw new Error(data.error || `Request failed (${resp.status}).`);
     }
     const { id } = await resp.json();
-    return `${BLINK_API_BASE}/view/${id}#${encodeURIComponent(k1)}`;
+    return `${serverUrl}/view/${id}#${encodeURIComponent(k1)}`;
   }
 
   document.getElementById('btn-copy-link').addEventListener('click', async () => {

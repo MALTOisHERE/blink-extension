@@ -50,5 +50,8 @@
 .switch input:checked + .switch-track .switch-thumb { background: var(--green); transform: translateX(18px); }
 .switch input:focus-visible + .switch-track { outline: 2px solid var(--green); outline-offset: 2px; }
 
-.opt-save-row { margin-top: 20px; }
+.opt-save-row { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
 .opt-save-row .btn-primary { width: auto; padding: 10px 24px; }
+.opt-status { margin: 0; }
+.opt-status.error { color: var(--danger); }
+.opt-status.success { color: var(--green); }

@@ -48,9 +48,9 @@ async function blinkEncryptSecret(text) {
   };
 }
 
-async function blinkCreateLink(text, ttlHours = BLINK_DEFAULT_TTL_HOURS) {
+async function blinkCreateLink(text, ttlHours = BLINK_DEFAULT_TTL_HOURS, serverUrl = BLINK_API_BASE) {
   const { ciphertext, iv, k1, k2, k1Hash } = await blinkEncryptSecret(text);
-  const resp = await fetch(`${BLINK_API_BASE}/api/secret`, {
+  const resp = await fetch(`${serverUrl}/api/secret`, {
     method:  'POST',
     headers: { 'Content-Type': 'application/json' },
     body:    JSON.stringify({ ciphertext, iv, k2, k1Hash, expiresIn: ttlHours }),
@@ -61,7 +61,7 @@ async function blinkCreateLink(text, ttlHours = BLINK_DEFAULT_TTL_HOURS) {
     throw new Error(data.error || `Request failed (${resp.status}).`);
   }
   const { id } = await resp.json();
-  return `${BLINK_API_BASE}/view/${id}#${encodeURIComponent(k1)}`;
+  return `${serverUrl}/view/${id}#${encodeURIComponent(k1)}`;
 }
 
 // Rejection-sampling to eliminate modulo bias, mirrors app.js's generator.

@@ -48,8 +48,17 @@
     </div>
   </section>
 
+  <section class="opt-row opt-row-stack">
+    <div class="opt-text">
+      <span class="opt-label">Server</span>
+      <p class="hint">Point the extension at your own self-hosted Blink instead of blink.malto.icu. Leave blank to use the default.</p>
+    </div>
+    <input type="url" id="opt-server-url" placeholder="https://blink.malto.icu" autocomplete="off" spellcheck="false">
+  </section>
+
   <div class="opt-save-row">
     <button id="btn-save" class="btn-primary" type="button">Save</button>
+    <p id="opt-status" class="hint opt-status hidden"></p>
   </div>
 
   <footer class="footer">

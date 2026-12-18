@@ -50,13 +50,13 @@ module.exports = [
   {
     files: ['src/options.js'],
     languageOptions: {
-      globals: { blinkGetSettings: 'readonly' },
+      globals: { blinkGetSettings: 'readonly', blinkNormalizeServerUrl: 'readonly', BLINK_API_BASE: 'readonly' },
     },
   },
   {
     files: ['src/popup.js'],
     languageOptions: {
-      globals: { blinkEncryptSecret: 'readonly', blinkGeneratePassword: 'readonly', BLINK_API_BASE: 'readonly' },
+      globals: { blinkEncryptSecret: 'readonly', blinkGeneratePassword: 'readonly', blinkGetSettings: 'readonly', BLINK_API_BASE: 'readonly' },
     },
   },
   {

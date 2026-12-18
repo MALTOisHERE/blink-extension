@@ -149,7 +149,7 @@ body {
 }
 
 /* ── Inputs ── */
-textarea, #gen-preview, #link-output, #recipient-email {
+textarea, #gen-preview, #link-output, #recipient-email, #opt-server-url {
   width: 100%;
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -162,7 +162,7 @@ textarea, #gen-preview, #link-output, #recipient-email {
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
-textarea:focus, #gen-preview:focus, #link-output:focus {
+textarea:focus, #gen-preview:focus, #link-output:focus, #opt-server-url:focus {
   border-color: var(--green);
   box-shadow: 0 0 0 3px var(--green-dim);
 }
@@ -212,13 +212,6 @@ textarea:focus, #gen-preview:focus, #link-output:focus {
 .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .btn-primary:active { transform: translateY(0); }
 .btn-primary:disabled { opacity: .5; cursor: default; transform: none; filter: none; }
-.btn-primary.saved {
-  background: transparent;
-  border: 1px solid var(--green);
-  color: var(--green);
-  box-shadow: none;
-}
-.btn-primary.saved:hover { filter: none; transform: none; }
 
 .btn-secondary {
   width: 100%;
@@ -368,14 +361,14 @@ input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
 .strength-label { font-size: .72rem; color: var(--text-muted); font-weight: 600; }
 
 /* ── Upsell note ── */
-.upsell-note {
+.more-note {
   margin-top: 14px;
   font-size: .72rem;
   color: var(--text-dim);
   text-align: center;
 }
-.upsell-note a, .upsell-note a:visited { color: var(--text-dim); text-decoration: underline; font-weight: 600; }
-.upsell-note a:hover { color: var(--text-muted); }
+.more-note a, .more-note a:visited { color: var(--text-dim); text-decoration: underline; font-weight: 600; }
+.more-note a:hover { color: var(--text-muted); }
 
 /* ── Footer ── */
 .footer {

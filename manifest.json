@@ -34,6 +34,7 @@
     "open_in_tab": true
   },
   "host_permissions": ["https://blink.malto.icu/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
   "web_accessible_resources": [
     {
       "resources": ["icons/logo.png"],
