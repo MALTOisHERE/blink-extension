@@ -73,7 +73,7 @@
       // block saving its URL, just warn instead of silently claiming success.
       let reachable = true;
       try {
-        const resp = await fetch(`${serverUrl}/api/stats`);
+        const resp = await fetch(`${serverUrl}/api/stats`, { headers: { 'X-Blink-Client': 'extension' } });
         reachable = resp.ok;
       } catch {
         reachable = false;

@@ -52,7 +52,7 @@ async function blinkCreateLink(text, ttlHours = BLINK_DEFAULT_TTL_HOURS, serverU
   const { ciphertext, iv, k1, k2, k1Hash } = await blinkEncryptSecret(text);
   const resp = await fetch(`${serverUrl}/api/secret`, {
     method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Blink-Client': 'extension' },
     body:    JSON.stringify({ ciphertext, iv, k2, k1Hash, expiresIn: ttlHours }),
   });
   if (!resp.ok) {
