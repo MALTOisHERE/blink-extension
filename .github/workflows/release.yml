@@ -78,8 +78,21 @@ jobs:
         env:
           VERSION: ${{ steps.bump.outputs.version }}
         run: |
-          git push origin HEAD:main
-          git push origin "v$VERSION"
+          # github.com connectivity from runners is occasionally flaky (seen
+          # failing here with "Could not connect to server"); retry a few
+          # times with backoff instead of dying on the first blip - safe to
+          # retry either way, since a push that actually landed just comes
+          # back "Everything up-to-date".
+          retry() {
+            for i in 1 2 3 4 5; do
+              "$@" && return 0
+              echo "Attempt $i/5 failed, retrying in 10s..." >&2
+              sleep 10
+            done
+            return 1
+          }
+          retry git push origin HEAD:main
+          retry git push origin "v$VERSION"
 
       - name: Package extension
         env:
@@ -92,7 +105,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.bump.outputs.version }}
         run: |
-          gh release create "v$VERSION" \
+          retry() {
+            for i in 1 2 3 4 5; do
+              "$@" && return 0
+              echo "Attempt $i/5 failed, retrying in 10s..." >&2
+              sleep 10
+            done
+            return 1
+          }
+          retry gh release create "v$VERSION" \
             "blink-extension-v$VERSION.zip" \
             --title "v$VERSION" \
             --generate-notes
