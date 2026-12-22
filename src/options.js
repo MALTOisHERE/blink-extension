@@ -30,11 +30,24 @@
     statusEl.className = 'hint opt-status hidden';
   }
 
-  // The button label only reflects busy state ("Saving…"); the outcome
-  // (success, declined permission, unreachable server) goes in statusEl -
-  // there are three different outcomes to distinguish now, too many to
-  // fold back into a single flashed button label the way the old
-  // toggle-only version did.
+  // Same pattern as popup.js's flashCopied(): a plain save is confirmed by
+  // the button's own label, not a separate line of text. statusEl is kept
+  // only for outcomes that need a real sentence and can't fit in a button
+  // (permission declined, server unreachable).
+  const SAVED_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  let saveFlashTimer = null;
+  function flashSaved() {
+    clearTimeout(saveFlashTimer);
+    btnSave.innerHTML = SAVED_ICON;
+    btnSave.setAttribute('aria-label', 'Saved');
+    btnSave.classList.add('saved');
+    saveFlashTimer = setTimeout(() => {
+      btnSave.textContent = 'Save';
+      btnSave.removeAttribute('aria-label');
+      btnSave.classList.remove('saved');
+    }, 1500);
+  }
+
   btnSave.addEventListener('click', async () => {
     hideStatus();
 
@@ -48,6 +61,7 @@
 
     btnSave.disabled = true;
     btnSave.textContent = 'Saving…';
+    let saved = false;
     try {
       // Must happen inside this click handler (user-gesture requirement) and
       // before every save, even for the default - an already-granted origin
@@ -68,6 +82,7 @@
           serverUrl,
         }, resolve);
       });
+      saved = true;
 
       // Best-effort only: a server that's briefly unreachable shouldn't
       // block saving its URL, just warn instead of silently claiming success.
@@ -78,13 +93,13 @@
       } catch {
         reachable = false;
       }
-      showStatus(
-        reachable ? 'Saved.' : 'Saved, but that server could not be reached just now.',
-        reachable ? 'success' : 'error'
-      );
+      if (!reachable) {
+        showStatus('Saved, but that server could not be reached just now.', 'error');
+      }
     } finally {
       btnSave.disabled = false;
-      btnSave.textContent = 'Save';
+      if (saved) flashSaved();
+      else btnSave.textContent = 'Save';
     }
   });
 })();
