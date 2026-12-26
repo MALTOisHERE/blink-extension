@@ -15,3 +15,10 @@ small { display: block; font-size: var(--text-small); color: var(--text-muted); 
 
 .save-row { display: flex; align-items: center; gap: 16px; margin: 20px 0 36px; }
 .save-row .btn { min-width: 120px; }
+/* Once saved, a check takes the label's place; screen readers still get "Saved". */
+.save-row .btn:not(.flashing) svg { display: none; }
+/* Not faded while options.js still checks that the server answers. */
+.save-row .flashing { opacity: 1; }
+.save-row .flashing svg { animation: check .45s cubic-bezier(.34,1.56,.64,1); }
+.save-row .flashing span { position: absolute; opacity: 0; }
+@keyframes check { from { opacity: 0; transform: scale(.3); } }

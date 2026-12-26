@@ -58,7 +58,7 @@ describe('Settings and bubble', { skip: !CHROME && !process.env.CI && 'needs Chr
     await page.click('#opt-bubble-enabled');
     await page.click('.pill:has([value="6"])');
     await page.click('#btn-save');
-    await page.waitForSelector('#btn-save .hidden, #btn-save.flashing');
+    await page.waitForSelector('#btn-save svg', { visible: true });
     const saved = await page.evaluate(() => chrome.storage.sync.get());
     assert.deepEqual(saved, { bubbleEnabled: false, contextMenuEnabled: true, defaultExpiryHours: 6, serverUrl: 'https://blink.malto.icu' });
 
