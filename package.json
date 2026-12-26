@@ -1,6 +1,6 @@
 {
   "name": "blink-extension",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Browser extension for Blink - create view-once, end-to-end encrypted secret links without leaving the page",
   "license": "AGPL-3.0-only",
   "private": true,
