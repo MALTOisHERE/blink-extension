@@ -2,6 +2,8 @@
 
 Chrome/Edge/Firefox browser extension for [Blink](https://github.com/MALTOisHERE/blink) - create view-once, end-to-end encrypted secret links without leaving the page you're on.
 
+![The Blink popup: writing a secret, and the finished link](assets/store-screenshot.png)
+
 **[Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/kllkcgnchmiaopmnaokioeajmdmfccgi)** - Firefox and Edge are planned (the manifest already carries a `browser_specific_settings.gecko` id for Firefox).
 
 Same encryption model as the website: the secret is encrypted locally, in the extension's own JS, before anything leaves the browser. It talks directly to a Blink server's API - `blink.malto.icu` by default, or any self-hosted instance, see **Self-hosted servers** below.
@@ -34,6 +36,7 @@ blink-extension/
 │   └── css/             # tokens.css (colors and sizes), controls.css (buttons, fields), one file per page
 ├── test/                # Runs the real extension in Chrome against a stand-in server
 ├── icons/
+├── assets/              # The Chrome Web Store screenshot (1280x800). Not part of the packaged extension
 └── package.json / eslint.config.js / biome.json
 ```
 
