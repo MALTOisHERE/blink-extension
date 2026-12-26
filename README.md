@@ -8,7 +8,7 @@ Same encryption model as the website: the secret is encrypted locally, in the ex
 
 ## Features
 
-- **Popup** - create a text or password-generator link from the toolbar icon
+- **Popup** - create a link from a text or a generated password. Choose when it expires, lock it to the recipient's email address or a passphrase, allow up to 5 views, and get an email when it is opened
 - **Right-click menu** - select text on any page -> "Send via Blink" -> link copied to your clipboard
 - **Floating selection button** - a small button appears next to any text you select on a page; click it for the same one-click link
 - **Options page** - toggle the right-click menu and the floating button independently, pick a default link expiry, point the extension at a self-hosted server
@@ -25,18 +25,19 @@ Saving requests that origin as a Chrome permission (`optional_host_permissions` 
 blink-extension/
 ├── manifest.json        # Must stay at the repo root - Chrome requires it there for "Load unpacked"
 ├── src/
-│   ├── config.js         # Shared constants (API base, max secret size, default expiry) and the
-│   │                      # chrome.storage.sync settings reader. Loaded first everywhere.
-│   ├── crypto.js         # AES-256-GCM encryption + the K1/K2 key split - same model as the website
-│   ├── background.js    # Service worker: context menu entry, link creation, clipboard
-│   ├── content.js       # Injects the floating button on text selection
-│   ├── theme-init.js    # Applies the saved theme before first paint
-│   ├── popup.html / popup.js / popup.css       # Toolbar popup (create + password-generator tabs)
-│   └── options.html / options.js / options.css # Settings page (bubble/context-menu toggles, theme)
+│   ├── background.js    # Service worker: the right-click menu, and links for the bubble
+│   ├── content.js       # The bubble next to selected text. A plain script: content scripts can't import
+│   ├── popup/           # The toolbar popup: popup.js (tabs), create.js (the form), generator.js (passwords)
+│   ├── options/         # The settings page
+│   ├── shared/          # create-link.js (the one way to create a link), crypto.js, password.js,
+│   │                     # settings.js, page.js (what both pages share), theme-init.js
+│   └── css/             # tokens.css (colors and sizes), controls.css (buttons, fields), one file per page
+├── test/                # Runs the real extension in Chrome against a stand-in server
 ├── icons/
-├── fonts/
 └── package.json / eslint.config.js / biome.json
 ```
+
+`src/shared/crypto.js`, `src/shared/password.js` and `src/css/tokens.css` follow the website's own files, so a change there usually belongs here too.
 
 ## Developing locally
 
@@ -44,10 +45,12 @@ blink-extension/
 2. Edit, then hit the reload icon on the extension's card to pick up changes (content scripts need the target tab refreshed too).
 3. To test against a local Blink server instead of production, set it from the options page's **Server** field (e.g. `http://localhost:3000`) - no manifest/code edits needed, see **Self-hosted servers** above.
 
+4. `npm run lint` and `npm test` before a pull request. The tests need Chrome; set `CHROME_PATH` if it isn't found.
+
 ## CI/CD
 
-- **`ci.yml`**: runs automatically on every push/PR to `main` (install, lint, `npm audit --audit-level=high`).
-- **`release.yml`**: manual only. Actions tab -> "Release" -> "Run workflow" -> pick `patch`/`minor`/`major`. Runs lint first, bumps `package.json` and `manifest.json` to the same version, commits, tags (`vX.Y.Z`), zips the extension (`manifest.json`, `src/`, `icons/`, `fonts/`), and publishes a GitHub Release with that zip attached and auto-generated notes. It does not publish to the Chrome Web Store - download the zip from the release and upload it in the [developer dashboard](https://chrome.google.com/webstore/devconsole) to ship an update there.
+- **`ci.yml`**: runs automatically on every push/PR to `main` (install, lint, tests, `npm audit --audit-level=high`).
+- **`release.yml`**: manual only. Actions tab -> "Release" -> "Run workflow" -> pick `patch`/`minor`/`major`. Runs lint and tests first, bumps `package.json` and `manifest.json` to the same version, commits, tags (`vX.Y.Z`), zips the extension (`manifest.json`, `src/`, `icons/`), and publishes a GitHub Release with that zip attached and auto-generated notes. It does not publish to the Chrome Web Store - download the zip from the release and upload it in the [developer dashboard](https://chrome.google.com/webstore/devconsole) to ship an update there.
 
 ## License
 
