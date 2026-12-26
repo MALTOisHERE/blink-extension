@@ -20,11 +20,15 @@ jobs:
 
       - name: Install dependencies
         id: install
-        run: npm install
+        run: npm ci
 
       - name: Lint
         id: lint
         run: npm run lint
+
+      - name: Test
+        id: test
+        run: npm test
 
       - name: Audit
         id: audit
@@ -35,6 +39,7 @@ jobs:
         env:
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
           LINT_OUTCOME: ${{ steps.lint.outcome }}
+          TEST_OUTCOME: ${{ steps.test.outcome }}
           AUDIT_OUTCOME: ${{ steps.audit.outcome }}
         run: |
           {
@@ -44,5 +49,6 @@ jobs:
             echo "|---|---|"
             echo "| Install dependencies | $INSTALL_OUTCOME |"
             echo "| Lint | $LINT_OUTCOME |"
+            echo "| Test | $TEST_OUTCOME |"
             echo "| Audit | $AUDIT_OUTCOME |"
           } >> "$GITHUB_STEP_SUMMARY"

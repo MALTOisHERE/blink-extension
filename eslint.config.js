@@ -9,10 +9,10 @@ module.exports = [
     ignores: ['node_modules/**'],
   },
   {
-    files: ['eslint.config.js'],
+    files: ['eslint.config.js', 'test/**/*.js'],
     languageOptions: {
       sourceType: 'commonjs',
-      globals: { ...globals.node },
+      globals: { ...globals.node, ...globals.browser, ...globals.webextensions },
     },
   },
   js.configs.recommended,
@@ -29,6 +29,7 @@ module.exports = [
       'prefer-const': 'error',
       'no-var': 'error',
       eqeqeq: ['error', 'always'],
+      'no-redeclare': ['error', { builtinGlobals: false }],
       'no-empty': ['error', { allowEmptyCatch: true }],
       'security/detect-object-injection': 'off',
       'security/detect-non-literal-fs-filename': 'off',
@@ -56,13 +57,13 @@ module.exports = [
   {
     files: ['src/popup.js'],
     languageOptions: {
-      globals: { blinkEncryptSecret: 'readonly', blinkGeneratePassword: 'readonly', blinkGetSettings: 'readonly', BLINK_API_BASE: 'readonly' },
+      globals: { blinkCreateLink: 'readonly', blinkGeneratePassword: 'readonly', blinkGetSettings: 'readonly' },
     },
   },
   {
     files: ['src/crypto.js'],
     languageOptions: {
-      globals: { BLINK_API_BASE: 'readonly', BLINK_MAX_SECRET_BYTES: 'readonly', BLINK_DEFAULT_TTL_HOURS: 'readonly' },
+      globals: { BLINK_MAX_SECRET_BYTES: 'readonly' },
     },
   },
 ];

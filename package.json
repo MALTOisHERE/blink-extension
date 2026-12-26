@@ -5,13 +5,15 @@
   "license": "AGPL-3.0-only",
   "private": true,
   "scripts": {
-    "lint": "eslint . && biome lint ."
+    "lint": "eslint . && biome lint .",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.js\""
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.15",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "eslint-plugin-security": "^4.2.1",
-    "globals": "^17.15.0"
+    "globals": "^17.15.0",
+    "puppeteer-core": "^26.3.0"
   }
 }

@@ -56,24 +56,49 @@
     createError.classList.add('hidden');
   }
 
+  const recipientInput = document.getElementById('recipient-email');
+  const confirmBox     = document.getElementById('email-confirm-box');
+
+  // A typo here would send the code to a stranger, so the address is shown once
+  // more. Resolves to whether to go on.
+  function confirmRecipient(email) {
+    document.getElementById('confirm-email-target').textContent = email;
+    confirmBox.classList.remove('hidden');
+    btnCreate.classList.add('hidden');
+    return new Promise(resolve => {
+      const answer = value => {
+        confirmBox.classList.add('hidden');
+        btnCreate.classList.remove('hidden');
+        resolve(value);
+      };
+      document.getElementById('btn-confirm-send').onclick = () => answer(true);
+      document.getElementById('btn-cancel-send').onclick  = () => answer(false);
+    });
+  }
+
   btnCreate.addEventListener('click', async () => {
     const text = secretInput.value;
     if (!text.trim()) {
       showCreateError('Please enter a secret first.');
       return;
     }
+    if (!recipientInput.reportValidity()) return;
     hideCreateError();
     resultBox.classList.add('hidden');
+    const recipientEmail = recipientInput.value.trim();
+    if (recipientEmail && !await confirmRecipient(recipientEmail)) return;
     btnCreate.disabled = true;
     btnCreate.textContent = 'Encrypting…';
 
     try {
-      const ttlHours = document.querySelector('input[name="expiry"]:checked').value;
+      const options = { expiresIn: parseInt(document.querySelector('input[name="expiry"]:checked').value, 10) };
+      if (recipientEmail) options.recipientEmail = recipientEmail;
       const { serverUrl } = await blinkGetSettings();
-      const link = await blinkCreateLinkWithTtl(text, ttlHours, serverUrl);
+      const link = await blinkCreateLink(text, options, serverUrl);
       linkOutput.value = link;
       resultBox.classList.remove('hidden');
       secretInput.value = '';
+      recipientInput.value = '';
       byteCounter.textContent = '0.0 / 10 KB';
     } catch (err) {
       showCreateError(err.message || 'Something went wrong. Please try again.');
@@ -82,24 +107,6 @@
       btnCreate.textContent = 'Encrypt & create link';
     }
   });
-
-  // blinkCreateLink() (crypto.js) hardcodes the site's 48h default; the
-  // popup lets the user pick, so swap the body's expiresIn after encrypting.
-  async function blinkCreateLinkWithTtl(text, ttlHours, serverUrl = BLINK_API_BASE) {
-    const { ciphertext, iv, k1, k2, k1Hash } = await blinkEncryptSecret(text);
-    const resp = await fetch(`${serverUrl}/api/secret`, {
-      method:  'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Blink-Client': 'extension' },
-      body:    JSON.stringify({ ciphertext, iv, k2, k1Hash, expiresIn: parseInt(ttlHours, 10) }),
-    });
-    if (!resp.ok) {
-      if (resp.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
-      const data = await resp.json().catch(() => ({}));
-      throw new Error(data.error || `Request failed (${resp.status}).`);
-    }
-    const { id } = await resp.json();
-    return `${serverUrl}/view/${id}#${encodeURIComponent(k1)}`;
-  }
 
   document.getElementById('btn-copy-link').addEventListener('click', async () => {
     await navigator.clipboard.writeText(linkOutput.value);

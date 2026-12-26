@@ -41,6 +41,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Test
+        run: npm test
+
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"

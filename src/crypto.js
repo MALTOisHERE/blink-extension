@@ -48,12 +48,14 @@ async function blinkEncryptSecret(text) {
   };
 }
 
-async function blinkCreateLink(text, ttlHours = BLINK_DEFAULT_TTL_HOURS, serverUrl = BLINK_API_BASE) {
+// options: what POST /api/secret takes besides the ciphertext (expiresIn,
+// recipientEmail, ...).
+async function blinkCreateLink(text, options, serverUrl) {
   const { ciphertext, iv, k1, k2, k1Hash } = await blinkEncryptSecret(text);
   const resp = await fetch(`${serverUrl}/api/secret`, {
     method:  'POST',
     headers: { 'Content-Type': 'application/json', 'X-Blink-Client': 'extension' },
-    body:    JSON.stringify({ ciphertext, iv, k2, k1Hash, expiresIn: ttlHours }),
+    body:    JSON.stringify({ ciphertext, iv, k2, k1Hash, ...options }),
   });
   if (!resp.ok) {
     if (resp.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
