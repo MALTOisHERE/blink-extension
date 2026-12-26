@@ -31,8 +31,9 @@ svg { flex-shrink: 0; }
 
 /* ── Fields ── */
 .label { display: block; margin-bottom: 6px; font-size: var(--text-small); font-weight: 600; }
-textarea, .field-wrap, .link-output { width: 100%; border: 1px solid var(--border-hi); background: var(--bg); outline: none; transition: border-color var(--transition), box-shadow var(--transition); }
-textarea:focus, .field-wrap:focus-within, .link-output:focus { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green), 0 0 0 3px var(--green-dim); }
+textarea, .field-wrap, .link-output { width: 100%; border: 1px solid var(--border-hi); background: var(--bg); transition: box-shadow var(--transition); }
+/* One line, drawn over the border: next to it, a seam would show. */
+textarea:focus, .field-wrap:focus-within, .link-output:focus { outline: 2px solid var(--green); outline-offset: -2px; box-shadow: 0 0 0 3px var(--green-dim); }
 textarea::placeholder, input::placeholder { color: var(--text-muted); font-family: var(--font); opacity: 1; }
 .field-wrap { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); color: var(--text-muted); }
 .field-wrap:focus-within > svg { color: var(--green); }
