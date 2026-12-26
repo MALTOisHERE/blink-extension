@@ -37,33 +37,8 @@ module.exports = [
     },
   },
   {
-    files: ['src/background.js'],
-    languageOptions: {
-      globals: { importScripts: 'readonly', blinkGetSettings: 'readonly', blinkCreateLink: 'readonly' },
-    },
-  },
-  {
-    files: ['src/content.js'],
-    languageOptions: {
-      globals: { blinkGetSettings: 'readonly' },
-    },
-  },
-  {
-    files: ['src/options.js'],
-    languageOptions: {
-      globals: { blinkGetSettings: 'readonly', blinkNormalizeServerUrl: 'readonly', BLINK_API_BASE: 'readonly' },
-    },
-  },
-  {
-    files: ['src/popup.js'],
-    languageOptions: {
-      globals: { blinkCreateLink: 'readonly', blinkGeneratePassword: 'readonly', blinkGetSettings: 'readonly' },
-    },
-  },
-  {
-    files: ['src/crypto.js'],
-    languageOptions: {
-      globals: { BLINK_MAX_SECRET_BYTES: 'readonly' },
-    },
+    files: ['src/background.js', 'src/popup/*.js', 'src/options/*.js', 'src/shared/*.js'],
+    ignores: ['src/shared/theme-init.js'],
+    languageOptions: { sourceType: 'module' },
   },
 ];

@@ -38,9 +38,10 @@ async function startServer() {
       if (req.method === 'OPTIONS') { answer(200, {}); return; }
       if (req.url === '/page') {
         res.writeHead(200, { 'Content-Type': 'text/html' });
-        res.end('<p id="text">a secret on a page</p>');
+        res.end('<p id="text" style="margin:80px">a secret on a page</p>');
         return;
       }
+      if (req.method !== 'POST') { answer(404, {}); return; }
       if (server.refuse) { answer(server.refuse.status, { error: server.refuse.error }); return; }
       const id = crypto.randomUUID();
       created.push({ id, client: req.headers['x-blink-client'], ...JSON.parse(body) });
@@ -89,7 +90,7 @@ async function startExtension() {
     await (await worker.worker()).evaluate(values => chrome.storage.sync.set(values), settings);
   }
 
-  return { browser, errors, open, setSettings };
+  return { browser, origin, errors, open, setSettings };
 }
 
 module.exports = { CHROME, ROOT, openLink, startExtension, startServer };

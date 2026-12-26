@@ -101,7 +101,7 @@ jobs:
         env:
           VERSION: ${{ steps.bump.outputs.version }}
         run: |
-          zip -r "blink-extension-v$VERSION.zip" manifest.json src icons fonts
+          zip -r "blink-extension-v$VERSION.zip" manifest.json src icons
 
       - name: Create GitHub Release
         env:

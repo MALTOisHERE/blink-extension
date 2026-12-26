@@ -1,0 +1,80 @@
+/* Browsers stop a popup at 600px high: with "More options" open it scrolls, and
+   the scrollbar must not make it scroll sideways too. */
+html { overflow-x: hidden; scrollbar-width: thin; }
+body { width: 380px; padding: 12px 18px 14px; }
+.header { margin-bottom: 12px; }
+
+/* ── Tabs: one pill glides between them ── */
+.tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 14px; padding: 4px; border-radius: var(--radius-pill); background: var(--surface-3); }
+.tabs::before { content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 12px) / 2); border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--bg); transition: transform var(--glide); }
+.tabs:has(.tab:nth-child(2).active)::before { transform: translateX(calc(100% + 4px)); }
+.tab { position: relative; min-height: 32px; border: none; border-radius: var(--radius-pill); background: none; font-size: var(--text-small); color: var(--text-muted); cursor: pointer; transition: color var(--transition); }
+.tab:hover, .tab.active { color: var(--text); }
+.tab.active { font-weight: 600; }
+
+/* ── Create ── */
+textarea { display: block; padding: 12px 14px; border-radius: var(--radius-lg); font-family: var(--font-mono); font-size: var(--text-small); letter-spacing: 0; resize: none; }
+.byte-counter { margin: 4px 0 8px; font-family: var(--font-mono); font-size: .6875rem; letter-spacing: 0; text-align: right; color: var(--text-muted); }
+.byte-counter.warn { color: var(--warn); }
+.byte-counter.danger { color: var(--danger); }
+.recipient { margin-top: 12px; }
+details { margin: 0 0 12px; }
+summary { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; border-radius: 6px; font-size: var(--text-small); font-weight: 600; color: var(--green); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary svg { transition: transform var(--spring); }
+details[open] summary { margin-bottom: 8px; }
+details[open] summary svg { transform: rotate(180deg); }
+[aria-pressed="false"] .slash { display: none; }
+#create-form > .btn, #tab-password > .btn { width: 100%; }
+#create-error { margin-bottom: 10px; }
+
+/* ── Confirming the address, and the finished link ── */
+.step { display: flex; flex-direction: column; align-items: center; padding: 18px 0 4px; text-align: center; animation: rise .35s var(--ease-out); }
+.step-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 50%; background: var(--green-dim); color: var(--green); }
+.step h2 { margin-bottom: 6px; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.022em; }
+.step p { color: var(--text-muted); }
+.step strong { color: var(--text); overflow-wrap: anywhere; }
+.link-output { min-height: 48px; margin: 10px 0; padding: 0 16px; border-radius: var(--radius-lg); font-family: var(--font-mono); font-size: var(--text-fine); letter-spacing: 0; text-overflow: ellipsis; }
+.note { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 14px; border-radius: var(--radius-sm); background: var(--warn-bg); font-size: var(--text-fine); text-align: left; }
+.step .note { color: var(--warn); }
+.step-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 18px; }
+.step-actions .btn { padding-inline: 10px; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* ── Password ── */
+.gen-box { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 14px; border: 1px solid var(--border-hi); border-radius: var(--radius-lg); overflow: hidden; }
+.gen-box input { grid-column: 1 / -1; min-height: 50px; padding: 0 16px; border: none; outline: none; background: none; font-family: var(--font-mono); letter-spacing: 0; text-overflow: ellipsis; }
+.gen-box button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; border: 0 solid var(--border); border-top-width: 1px; background: var(--tile-alt); font-size: var(--text-small); color: var(--text-muted); cursor: pointer; transition: color var(--transition), background-color var(--transition); }
+.gen-box button + button { border-left-width: 1px; }
+.gen-box button:hover { background: var(--surface-3); color: var(--text); }
+.gen-box button:focus-visible { outline-offset: -3px; border-radius: 6px; }
+.gen-box .flashing { color: var(--green); }
+.slider-label { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.slider-label span { font-family: var(--font-mono); color: var(--green); }
+input[type="range"] { display: block; width: 100%; height: 4px; margin: 10px 0 18px; appearance: none; border-radius: 2px; background: linear-gradient(var(--accent) 0 0) 0 / var(--fill, 21.4%) 100% no-repeat var(--border-hi); cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); transition: transform var(--spring); }
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.2); }
+.checkboxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+.check-label { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--text-small); cursor: pointer; user-select: none; }
+.check-label:hover { border-color: var(--border-hi); }
+.check-label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check-label:has(input:focus-visible) { outline: 2px solid var(--green); }
+.checkmark { display: grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid var(--border-hi); border-radius: 5px; color: transparent; transition: background-color var(--transition), border-color var(--transition); }
+input:checked + .checkmark { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+
+/* generator.js sets data-level (1 to 6): that many segments light up, all in the level's color. */
+.strength { --level: var(--border-hi); margin-bottom: 16px; }
+.strength[data-level="1"] { --level: #ef4444; }
+.strength[data-level="2"] { --level: #f97316; }
+.strength[data-level="3"] { --level: #eab308; }
+.strength[data-level="4"] { --level: #61cf5a; }
+.strength[data-level="5"] { --level: #00d4aa; }
+.strength[data-level="6"] { --level: #a855f7; }
+.strength .label { display: flex; align-items: center; justify-content: space-between; }
+.strength .label span { padding: 1px 10px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--level) 14%, transparent); color: color-mix(in srgb, var(--level) var(--level-ink), var(--text)); }
+.strength-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.strength-bar i { height: 5px; border-radius: 3px; background: var(--level); transition: background-color .3s ease; }
+.strength[data-level="1"] i:nth-child(n+2), .strength[data-level="2"] i:nth-child(n+3), .strength[data-level="3"] i:nth-child(n+4),
+.strength[data-level="4"] i:nth-child(n+5), .strength[data-level="5"] i:nth-child(n+6) { background: var(--surface-3); }
+
+.footer { margin-top: 14px; }

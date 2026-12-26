@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blink</title>
+  <script src="../shared/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/controls.css">
+  <link rel="stylesheet" href="../css/popup.css">
+</head>
+<body>
+  <header class="header">
+    <span class="logo" role="img" aria-label="Blink by MALTO"></span>
+    <div class="header-actions">
+      <button id="btn-theme-toggle" class="round-btn" type="button" title="Light or dark" aria-label="Switch between light and dark">
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="btn-settings" class="round-btn" type="button" title="Settings" aria-label="Settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="create" type="button">Enter secret</button>
+    <button class="tab" data-tab="password" type="button">Generate password</button>
+  </nav>
+
+  <main>
+    <section id="tab-create">
+      <form id="create-form" novalidate>
+        <label class="label" for="secret-input">Your secret</label>
+        <textarea id="secret-input" placeholder="Paste your password, API key, or any sensitive text…" maxlength="10240" rows="4" spellcheck="false" autofocus></textarea>
+        <p id="byte-counter" class="byte-counter">0.0 / 10 KB</p>
+
+        <span class="label" id="expiry-label">Expires after</span>
+        <div class="pills" role="radiogroup" aria-labelledby="expiry-label">
+          <label class="pill"><input type="radio" name="expiry" value="1"><span>1 hour</span></label>
+          <label class="pill"><input type="radio" name="expiry" value="6"><span>6 hours</span></label>
+          <label class="pill"><input type="radio" name="expiry" value="24"><span>24 hours</span></label>
+          <label class="pill"><input type="radio" name="expiry" value="48" checked><span>48 hours</span></label>
+          <label class="pill"><input type="radio" name="expiry" value="168"><span>7 days</span></label>
+        </div>
+
+        <label class="field-wrap recipient">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <input id="recipient-email" type="email" placeholder="Recipient email (optional)" aria-label="Recipient email" autocomplete="off">
+        </label>
+        <p class="hint">The recipient must enter a code sent to this address.</p>
+
+        <details id="more-options">
+          <summary>More options <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <label class="field-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="passphrase-input" type="password" placeholder="Passphrase (optional)" aria-label="Passphrase" minlength="4" maxlength="128" autocomplete="new-password">
+            <button id="passphrase-toggle" class="round-btn" type="button" aria-pressed="false" aria-label="Show passphrase"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+          </label>
+          <p class="hint">You share it separately. 4 characters or more.</p>
+          <label class="field-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <input id="notify-email" type="email" placeholder="Notify me when viewed (optional)" aria-label="Email to notify when viewed" autocomplete="off">
+          </label>
+          <p class="hint">You get an email the moment it is opened.</p>
+          <span class="label" id="views-label">Views allowed</span>
+          <div class="pills" role="radiogroup" aria-labelledby="views-label">
+            <label class="pill"><input type="radio" name="views" value="1" checked><span>1 view</span></label>
+            <label class="pill"><input type="radio" name="views" value="3"><span>3 views</span></label>
+            <label class="pill"><input type="radio" name="views" value="5"><span>5 views</span></label>
+          </div>
+        </details>
+
+        <p id="create-error" class="error hidden" role="alert"></p>
+        <button id="btn-create" class="btn btn-primary" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Encrypt &amp; create link</span></button>
+      </form>
+
+      <div id="email-confirm-box" class="step hidden">
+        <span class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        <h2>Is this address right?</h2>
+        <p>The code will be sent to <strong id="confirm-email-target"></strong>. Without it, nobody can open the secret.</p>
+        <div class="step-actions">
+          <button id="btn-cancel-send" class="btn btn-secondary" type="button">Go back</button>
+          <button id="btn-confirm-send" class="btn btn-primary" type="button">Yes, create link</button>
+        </div>
+      </div>
+
+      <div id="result" class="step hidden">
+        <span class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <h2>Secure link ready</h2>
+        <input id="link-output" class="link-output" readonly aria-label="Secure link">
+        <p class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span id="result-note"></span></p>
+        <div class="step-actions">
+          <button id="btn-another" class="btn btn-secondary" type="button">New secret</button>
+          <button id="btn-copy-link" class="btn btn-primary" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy link</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-password" class="hidden">
+      <label class="label" for="gen-preview">Generated password</label>
+      <div class="gen-box">
+        <input id="gen-preview" readonly>
+        <button id="btn-copy-pwd" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+        <button id="btn-regen" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>New</span></button>
+      </div>
+
+      <div id="strength" class="strength">
+        <span class="label">Strength <span id="strength-text"></span></span>
+        <div class="strength-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <label class="label slider-label" for="length-slider">Length <span id="length-value">20</span></label>
+      <input id="length-slider" type="range" min="8" max="64" value="20">
+
+      <div class="checkboxes">
+        <label class="check-label"><input type="checkbox" id="opt-upper" checked><span class="checkmark"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>A-Z</span></label>
+        <label class="check-label"><input type="checkbox" id="opt-lower" checked><span class="checkmark"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>a-z</span></label>
+        <label class="check-label"><input type="checkbox" id="opt-numbers" checked><span class="checkmark"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>0-9</span></label>
+        <label class="check-label"><input type="checkbox" id="opt-symbols"><span class="checkmark"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>!@#$</span></label>
+      </div>
+
+      <button id="btn-use-as-secret" class="btn btn-primary" type="button"><span>Use as secret</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a id="website-link" href="https://blink.malto.icu" target="_blank" rel="noopener">Share a file on the website</a>
+    <span id="ext-version"></span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
