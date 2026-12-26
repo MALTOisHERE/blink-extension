@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blink settings</title>
+  <script src="../shared/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/controls.css">
+  <link rel="stylesheet" href="../css/options.css">
+</head>
+<body>
+  <header class="header">
+    <span class="logo" role="img" aria-label="Blink by MALTO"></span>
+    <div class="header-actions">
+      <button id="btn-theme-toggle" class="round-btn" type="button" title="Light or dark" aria-label="Switch between light and dark">
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <h1>Settings</h1>
+  <form id="settings-form">
+    <div class="card">
+      <label class="row">
+        <span><strong>Button next to selected text</strong><small>Select text on any page, and a small Blink button appears next to it.</small></span>
+        <input type="checkbox" class="switch" id="opt-bubble-enabled">
+      </label>
+      <label class="row">
+        <span><strong>Right-click menu</strong><small>Adds “Send via Blink” when you right-click selected text.</small></span>
+        <input type="checkbox" class="switch" id="opt-contextmenu-enabled">
+      </label>
+    </div>
+
+    <div class="card">
+      <strong id="opt-expiry-label">Default expiry</strong>
+      <small>For the button and the right-click menu. The popup starts with it too, and you can change it for each link.</small>
+      <div class="pills" role="radiogroup" aria-labelledby="opt-expiry-label">
+        <label class="pill"><input type="radio" name="opt-expiry" value="1"><span>1 hour</span></label>
+        <label class="pill"><input type="radio" name="opt-expiry" value="6"><span>6 hours</span></label>
+        <label class="pill"><input type="radio" name="opt-expiry" value="24"><span>24 hours</span></label>
+        <label class="pill"><input type="radio" name="opt-expiry" value="48" checked><span>48 hours</span></label>
+        <label class="pill"><input type="radio" name="opt-expiry" value="168"><span>7 days</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <label for="opt-server-url"><strong>Server</strong></label>
+      <small>Your own Blink server, if you host one. Leave it empty to use blink.malto.icu.</small>
+      <div class="field-wrap"><input type="text" inputmode="url" id="opt-server-url" placeholder="https://blink.malto.icu" autocomplete="off" spellcheck="false"></div>
+    </div>
+
+    <div class="save-row">
+      <button id="btn-save" class="btn btn-primary" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span role="status">Save</span></button>
+      <p id="opt-status" class="error hidden" role="alert"></p>
+    </div>
+  </form>
+
+  <footer class="footer">
+    <a href="https://blink.malto.icu" target="_blank" rel="noopener">blink.malto.icu</a>
+    <span id="ext-version"></span>
+  </footer>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

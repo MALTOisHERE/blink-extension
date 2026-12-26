@@ -1,0 +1,62 @@
+/* What the popup and the settings page are made of. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--text-body); line-height: 1.45; letter-spacing: -.016em; -webkit-font-smoothing: antialiased; }
+button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+svg { flex-shrink: 0; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+::selection { background: rgba(97,207,90,.35); }
+.hidden { display: none !important; }
+
+/* ── Header ── */
+.header { display: flex; align-items: center; justify-content: space-between; }
+.header-actions { display: flex; gap: 2px; }
+/* Two shapes laid over each other, so each takes its color from the theme. */
+.logo { position: relative; height: 38px; aspect-ratio: 1896 / 841; }
+.logo::before, .logo::after { content: ''; position: absolute; inset: 0; }
+.logo::before { background: var(--text);  mask: url('../../icons/logo-letters.svg') center / contain no-repeat; }
+.logo::after  { background: var(--green); mask: url('../../icons/logo-accent.svg') center / contain no-repeat; }
+.round-btn { display: grid; place-items: center; width: 34px; height: 34px; border: none; border-radius: 50%; background: none; color: var(--text-muted); cursor: pointer; transition: color var(--transition), background-color var(--transition), transform var(--spring); }
+.round-btn:hover { background: var(--surface-3); color: var(--text); }
+.round-btn:active { transform: scale(.92); }
+:root[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
+
+/* ── Buttons ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 20px; border: 1px solid transparent; border-radius: var(--radius-pill); line-height: 1.2; cursor: pointer; transition: transform var(--spring), background-color var(--transition), opacity var(--transition); }
+.btn:active:not(:disabled) { transform: scale(.96); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { opacity: .88; }
+.btn-primary:disabled { opacity: .45; cursor: default; }
+.btn-secondary { background: none; border-color: var(--border-hi); }
+.btn-secondary:hover { background: var(--surface-3); }
+
+/* ── Fields ── */
+.label { display: block; margin-bottom: 6px; font-size: var(--text-small); font-weight: 600; }
+textarea, .field-wrap, .link-output { width: 100%; border: 1px solid var(--border-hi); background: var(--bg); transition: box-shadow var(--transition); }
+/* One line, drawn over the border: next to it, a seam would show. */
+textarea:focus, .field-wrap:focus-within, .link-output:focus { outline: 2px solid var(--green); outline-offset: -2px; box-shadow: 0 0 0 3px var(--green-dim); }
+textarea::placeholder, input::placeholder { color: var(--text-muted); font-family: var(--font); opacity: 1; }
+.field-wrap { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 14px; border-radius: var(--radius-pill); color: var(--text-muted); }
+.field-wrap:focus-within > svg { color: var(--green); }
+.field-wrap input { flex: 1; min-width: 0; height: 38px; border: none; outline: none; background: none; color: var(--text); }
+.field-wrap .round-btn { margin-right: -11px; }
+.hint { margin: 3px 14px 10px; font-size: var(--text-fine); color: var(--text-muted); }
+.error { font-size: var(--text-small); color: var(--danger); }
+
+/* ── Pills ── */
+.pills { position: relative; isolation: isolate; display: flex; gap: 5px; }
+.pill { position: relative; flex: 1 1 auto; cursor: pointer; }
+.pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pill span { display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 6px; border: 1px solid var(--border-hi); border-radius: var(--radius-pill); font-size: var(--text-fine); white-space: nowrap; user-select: none; transition: background-color var(--transition); }
+.pill:hover span { background: var(--surface-3); }
+.pill input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 2px; }
+/* One outline that travels to the chosen pill; page.js measures where. */
+.pills::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--selected-w, 0); transform: translateX(var(--selected-x, 0)); border: 2px solid var(--green); border-radius: var(--radius-pill); background: var(--green-dim); pointer-events: none; transition: transform .42s var(--ease-out), width .42s var(--ease-out); }
+
+/* ── Footer ── */
+.footer { display: flex; justify-content: space-between; font-size: var(--text-fine); color: var(--text-muted); }
+.footer a { color: inherit; text-decoration: none; }
+.footer a:hover { color: var(--green); text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
